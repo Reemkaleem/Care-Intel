@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+pip-log.txt
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv/
+care-intel-env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ML Models (LARGE FILES - Upload separately)
+*.pkl
+*.h5
+*.joblib
+*.ckpt
+models/*.pkl
+backend/models/*.pkl
+
+# Environment Variables (SECRETS - NEVER COMMIT!)
+.env
+.env.local
+.env.production
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node modules (Frontend)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# React Build
+frontend/build/
+frontend/.next/
+frontend/out/
+
+# Docker
+.dockerignore
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary Files
+*.tmp
+*.temp
+*.cache

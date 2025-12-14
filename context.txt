@@ -1,0 +1,194 @@
+# CARE-INTEL: GenAI-Augmented Risk Stratification & Personalized Care Recommendation Platform
+
+## 1. Project Purpose
+CARE-INTEL is a healthcare analytics platform that:
+- Predicts patient risk using ML models trained by the user.
+- Explains predictions using SHAP.
+- Generates personalized care recommendations using GenAI.
+- Provides a full-stack clinical dashboard.
+- Uses full Docker-based deployment.
+The entire project should be generated and assisted by GitHub Copilot.
+
+## 2. System Overview
+Components:
+- ML Training Pipeline (Python)
+- SHAP Explainability Engine
+- GenAI Care Summary Generator
+- FastAPI Backend
+- React Frontend Dashboard
+- Dockerized Infrastructure (training, backend, frontend)
+- PostgreSQL / Supabase database
+- CI/CD using GitHub Actions
+
+## 3. Architecture
+User → Frontend → FastAPI Backend → ML Model + SHAP → GenAI → Output
+All services run in Docker containers.
+
+## 4. Features
+
+### A. ML Training Pipeline
+The user trains models manually with Copilot-generated scripts.
+Pipeline must include:
+- Data ingestion
+- Preprocessing (scaling, encoding, missing values, feature engineering)
+- Train-test split
+- Model training algorithms: Logistic Regression, Random Forest, XGBoost
+- Evaluation metrics (AUC, F1, Accuracy, Confusion Matrix)
+- SHAP explainability (summary plots, force plots, waterfall, JSON)
+- Model persistence: model.pkl, preprocess.pkl
+
+Output objects:
+- Trained model
+- Preprocessing pipeline
+- SHAP explainer
+- Metrics JSON
+
+Training must be runnable via Docker.
+
+### B. ML Training Dockerization
+Training service must run with:
+`docker build -f training.Dockerfile .`
+`docker run careintel-train`
+Copilot must generate:
+- training/train.py
+- training/preprocess.py
+- training/training.Dockerfile
+
+### C. FastAPI Backend
+Backend endpoints:
+- POST /predict → returns risk score + prediction
+- POST /explain → returns SHAP values + insights
+- POST /generate-summary → returns GenAI care recommendation
+- GET /health → health check
+
+Backend handles:
+- Loading model.pkl + preprocess.pkl
+- Applying preprocessing
+- Running inference
+- Generating SHAP explanations
+- Formatting a prompt for GenAI
+- Returning structured JSON output
+
+Backend folder structure:
+backend/
+  main.py
+  routers/
+    predict.py
+    explain.py
+    genai.py
+  services/
+    model_service.py
+    explain_service.py
+    genai_service.py
+  utils/
+  Dockerfile
+  requirements.txt
+
+### D. GenAI Care Summary Generator
+Given:
+- Patient data
+- Model prediction
+- SHAP top features
+LLM must produce:
+- Clinical summary
+- Risk explanation
+- Personalized care plan
+
+### E. React Frontend Dashboard
+Features:
+- Patient input form
+- Upload CSV for batch prediction
+- Risk score display
+- SHAP visualization
+- Generated care recommendations
+- Clean, responsive UI
+
+Frontend structure:
+frontend/
+  src/
+    pages/
+    components/
+    api/
+  Dockerfile
+  package.json
+
+## 5. Docker Requirements
+Copilot must generate:
+- Backend Dockerfile
+- Frontend Dockerfile
+- Training Dockerfile
+- docker-compose.yml
+
+docker-compose services:
+- backend
+- frontend
+- training
+- postgres (optional, or external Supabase)
+
+All services run isolated and communicate via internal network.
+
+## 6. Database (Supabase / PostgreSQL)
+Copilot must generate:
+- DB schema for patients, predictions, shap_values, care_plans
+- Python DB utilities for CRUD operations
+- Environment variable support for DB URL
+
+## 7. CI/CD (GitHub Actions)
+Copilot must generate:
+- Backend build → test → deploy pipeline
+- Frontend build → deploy pipeline
+- Optional training pipeline
+- Code quality checks (flake8 / black)
+
+## 8. Project Folder Structure (Final)
+care-intel/
+  training/
+    train.py
+    preprocess.py
+    dataset.csv
+    training.Dockerfile
+  backend/
+    main.py
+    routers/
+    services/
+    utils/
+    Dockerfile
+    requirements.txt
+  frontend/
+    src/
+    Dockerfile
+    package.json
+  docker-compose.yml
+  .github/
+    workflows/
+      backend.yml
+      frontend.yml
+      training.yml
+  README.md
+
+## 9. Copilot Development Rules
+Copilot must:
+- Generate modular, production-grade code.
+- Follow the project structure strictly.
+- Write clean, documented functions.
+- Suggest fixes for runtime errors.
+- Produce Docker-compatible code.
+- Keep all ML, SHAP, and GenAI logic structured and maintainable.
+
+## 10. Deployment Targets
+- Backend → Render (Docker)
+- Frontend → Vercel or Docker
+- Database → Supabase
+- Optional Nginx reverse proxy
+
+## 11. Final Expected Outcome
+A fully working, reproducible, Dockerized healthcare platform featuring:
+- User-trained ML risk model
+- SHAP explainability
+- GenAI care summary generation
+- FastAPI backend
+- React frontend
+- CI/CD pipelines
+- Supabase integration
+This context guides GitHub Copilot to generate all code end-to-end.
+
